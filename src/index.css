@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon: #39ff14;
+}
+
+html,
+body {
+  background-color: #000;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: "Syne", sans-serif;
+}
+
+/* Custom cursor: only ever hide the native cursor on devices that can
+   actually hover with a fine pointer — CustomCursor.tsx mounts nothing
+   otherwise, so touch devices never lose their native cursor/tap. */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a,
+  button,
+  [data-cursor-hover] {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+::selection {
+  background: var(--neon);
+  color: #000;
+}
